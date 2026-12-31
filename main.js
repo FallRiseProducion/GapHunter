@@ -50,7 +50,7 @@ document.querySelectorAll('.stars').forEach(parent=>{
 })
 function sidebar(){
  const links=nav.map(([ic,label,key],i)=>`<button class="${i===5||i===6?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<5||i===7)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
- $('aside').innerHTML=`<button class="logo" data-act="home">${fullLogo}</button><button aria-label="Меню" id="toggle" data-act="menu" aria-expanded="${document.body.classList.contains('wide')}">${icon('chevron-right')}${icon('menu')}</button><nav>${links.slice(0,7).join('')}</nav><nav>${links.slice(7).join('')}<div class="social">${social}</div></nav><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${fullLogo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
+ $('aside').innerHTML=`<button class="logo" data-act="home">${fullLogo}</button><button aria-label="Меню" id="toggle" data-act="menu" aria-expanded="${document.body.classList.contains('wide')}">${icon('chevron-right')}${icon('menu')}</button><nav>${links.slice(0,7).join('')}</nav><nav>${links.slice(7).join('')}<div class="social">${social}</div></nav><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
 }
 function table([,headers,rows]){
  return '<table><thead><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
