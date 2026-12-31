@@ -111,11 +111,7 @@
   <path d="M18 6l-12 12" />
   <path d="M6 6l12 12" />
 </symbol>
-<symbol id="brand-x" viewBox="0 0 24 24">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-  <path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" />
-  <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-</symbol>
+<symbol id="brand-youtube" viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="currentColor" stroke="none"/><path d="M10 8.5v7l6-3.5z" fill="#10111b" stroke="none"/></symbol>
 <symbol id="brand-instagram" viewBox="0 0 24 24">
   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
   <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
