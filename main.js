@@ -3,6 +3,8 @@ const icon=name=>`<svg aria-hidden="true"><use href="./media/icons.svg#${name}"/
 const fullLogo='<img src="./media/gaphunter-full.svg" alt="GapHunter">'
 const logo='<img src="./media/gaphunter.svg" alt="GapHunter">'
 const modal=$('dialog')
+const themeColor=$('meta[name=theme-color]')
+const defaultTheme=themeColor.content
 const mobile=matchMedia('(max-width:760px), (max-width:960px) and (max-height:500px)')
 const features=[
  ['shield-check','security','Безопасность','Для просмотра сигналов не нужны приватные ключи или доступ к средствам. Вы сами решаете, где и когда совершать сделку.'],
@@ -38,6 +40,7 @@ document.querySelectorAll('.stars').forEach(parent=>{
 function sidebar(){
  const expanded=document.body.classList.contains('wide')
  const drawer=mobile.matches&&expanded
+ themeColor.content=drawer?'#10111b':defaultTheme
  $('aside').classList.toggle('drawer',mobile.matches)
  $('main').inert=drawer
  const links=nav.map(([ic,label,key],i)=>`<button class="${i===4||i===5?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<4||i===6)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
@@ -164,6 +167,7 @@ function action(a){
   const open=document.body.classList.toggle('wide')
   if(!mobile.matches) sidebar()
   else{
+   themeColor.content=open?'#10111b':defaultTheme
    $('main').inert=$('#mobileBar').inert=open
    $('aside').inert=!open
    $('#openMenu').setAttribute('aria-expanded',open)
