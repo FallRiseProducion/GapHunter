@@ -202,11 +202,11 @@ button.row:hover{background:#899cff0b}
  aside:before,aside:after{display:none}
  aside{transform:translateX(-100%);visibility:hidden;transition:transform .28s cubic-bezier(.22,.8,.3,1),visibility 0s .28s}
  .wide aside{transform:none;visibility:visible;transition-delay:0s}
- aside{height:100dvh;padding-right:0;padding-bottom:env(safe-area-inset-bottom);display:flex;width:min(calc(315px + env(safe-area-inset-left)),88%)}
+ aside{height:100dvh;padding-bottom:env(safe-area-inset-bottom);display:flex;width:100%;border:0}
  aside nav,aside .profile{display:flex}
  #shade{display:block!important;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s;position:fixed;inset:0;background:#000a;z-index:4}
  .wide #shade{visibility:visible;opacity:1;transition-delay:0s}
- #openMenu,#toggle,.wide #toggle{position:absolute;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;width:44px;height:44px;left:auto;right:calc(12px + env(safe-area-inset-right));top:calc(11px + env(safe-area-inset-top));transform:none;background:#1f2130;border-radius:8px;border:0}
+ #openMenu,#toggle,.wide #toggle{position:absolute;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;width:44px;height:44px;left:auto;right:calc(12px + env(safe-area-inset-right));top:calc(11px + env(safe-area-inset-top));transform:none;background:transparent;border:0;appearance:none;transition:none}
  #toggle svg:first-child{display:none}
  #toggle svg:last-child{display:block}
  .logo{min-height:66px;padding-left:17px}
@@ -301,7 +301,9 @@ button.row:hover{background:#899cff0b}
  .drawer .logo,#mobileBar .logo{margin:auto;min-height:66px;padding:0;justify-content:center}
  .drawer .logo img,#mobileBar .logo img{width:clamp(126px,40vw,170px);filter:none}
  .drawer .logo{margin:0 auto 0 18px}
- #openMenu:focus:not(:focus-visible),#toggle:focus:not(:focus-visible){outline:none}
+ #openMenu,#toggle{outline:none;box-shadow:none}
+ #openMenu svg,#toggle svg{pointer-events:none}
+ .keyboard #openMenu:focus-visible,.keyboard #toggle:focus-visible{outline:2px solid var(--blue);border-radius:8px}
  #shade{-webkit-tap-highlight-color:transparent}
  .barLogin{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(13px + env(safe-area-inset-top));height:40px;min-width:0;margin:0;gap:5px;padding:0 clamp(9px,3vw,16px);font-size:13px}
  .barLogin svg{width:16px;height:16px}

@@ -223,6 +223,8 @@ document.addEventListener('click',e=>{
  if(button)action(button.dataset.act)
  if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
 })
+document.addEventListener('pointerdown',()=>document.body.classList.remove('keyboard'),true)
+document.addEventListener('keydown',()=>document.body.classList.add('keyboard'),true)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('wide'))action('menu')})
 mobile.onchange=()=>{document.body.classList.remove('wide');sidebar()}
 sidebar();tools();feature(0)
