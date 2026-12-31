@@ -3,7 +3,7 @@ const icon=name=>`<svg aria-hidden="true"><use href="./media/icons.svg#${name}"/
 const fullLogo='<img src="./media/gaphunter-full.svg" alt="GapHunter">'
 const logo='<img src="./media/gaphunter.svg" alt="GapHunter">'
 const modal=$('dialog')
-const mobile=matchMedia('(max-width:760px)')
+const mobile=matchMedia('(max-width:760px), (max-width:960px) and (max-height:500px)')
 const features=[
  ['shield-check','security','Безопасность','Для просмотра сигналов не нужны приватные ключи или доступ к средствам. Вы сами решаете, где и когда совершать сделку.'],
  ['clock','trades','Скорость','Цены на биржах меняются каждую секунду. В одной строке видны обе площадки, цены покупки и продажи и разница между ними.'],
@@ -36,8 +36,11 @@ document.querySelectorAll('.stars').forEach(parent=>{
  }
 })
 function sidebar(){
+ const expanded=document.body.classList.contains('wide')
+ const drawer=mobile.matches&&expanded
+ $('main').inert=drawer
  const links=nav.map(([ic,label,key],i)=>`<button class="${i===4||i===5?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<4||i===6)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
- $('aside').innerHTML=`<button class="logo" data-act="home">${fullLogo}</button><button aria-label="Меню" id="toggle" data-act="menu" aria-expanded="${document.body.classList.contains('wide')}">${icon('chevron-right')}${icon('menu')}</button><nav>${links.slice(0,6).join('')}</nav><nav>${links.slice(6).join('')}<div class="social">${social}</div></nav><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
+ $('aside').innerHTML=`<button class="logo" data-act="home">${fullLogo}</button><button aria-label="${drawer?'Закрыть меню':'Меню'}" id="toggle" data-act="menu" aria-expanded="${expanded}">${icon('chevron-right')}${icon(drawer?'x':'menu')}</button><div class="menuList"><nav>${links.slice(0,6).join('')}</nav><nav>${links.slice(6).join('')}<div class="social">${social}</div></nav></div><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
 }
 function table([,headers,rows]){
  return '<table><thead><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
@@ -112,6 +115,7 @@ function pop(title,body,step='GapHunter',wide=false){
  modal.className=wide?'big':''
  modal.innerHTML=`<button class="close" aria-label="Закрыть" data-act="close">${icon('x')}</button><small>${step}</small><h3>${title}</h3>${body}`
  if(!modal.open)modal.showModal()
+ modal.scrollTop=0
 }
 function login(method=0){
  pop('Вход в GapHunter',`<p>Войдите или создайте демопрофиль. Данные останутся в этом браузере.</p><div class="methods">${['Почта','Google','Telegram'].map((s,i)=>`<button data-act="method${i}" class="${method===i?'active':''}">${s}</button>`).join('')}</div>
@@ -154,8 +158,8 @@ function show(next){
  window.scrollTo(0,0)
 }
 function action(a){
- if(a==='menu'){document.body.classList.toggle('wide');sidebar();return}
- if(mobile.matches){document.body.classList.remove('wide');sidebar()}
+ if(a==='menu'){document.body.classList.toggle('wide');sidebar();$('#toggle').focus({preventScroll:true});return}
+ if(mobile.matches&&document.body.classList.contains('wide'))action('menu')
  if(a==='close')return modal.close()
  if(a==='home')return show('home')
  if(a.startsWith('tab')){
