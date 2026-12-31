@@ -4,15 +4,6 @@ const fullLogo='<img src="./media/gaphunter-full.svg" alt="GapHunter">'
 const logo='<img src="./media/gaphunter.svg" alt="GapHunter">'
 const modal=$('dialog')
 const mobile=matchMedia('(max-width:760px)')
-const tabs=[
- ['bolt','Арбитраж','Разница цен между биржами',
- ['CEX–CEX','Сравнение цен на централизованных биржах','Цены покупки и продажи','Фильтры по биржам и спреду','Расчёт комиссий за торговлю и вывод','Статус ввода и вывода средств','Сравнение сетей для перевода','Настройка частоты обновления'],
- ['CEX–DEX','Связки между биржами и пулами ликвидности','Сравнение котировок','Проверка токена по адресу контракта','Выбор сети и направления перевода','Ликвидность и проскальзывание'],
- ['DEX–DEX','Обмен между децентрализованными биржами','Доступные пулы ликвидности','Сравнение сетей','Комиссии мостов и стоимость газа']],
- ['rocket','DEX-терминал','Инструменты DeFi в одном месте',['DEX-терминал','Сравнение маршрутов обмена','Выбор сети','Влияние сделки на цену','Расчёт стоимости обмена','Сравнение децентрализованных площадок']],
- ['chart-candle','Фьючерсы','Волатильность и ставки фандинга',['Фьючерсы CEX','Бессрочные контракты на биржах','Сравнение спота и фьючерсов','Ставка финансирования','Комиссии за сделку'],['Фьючерсы DEX','Бессрочные контракты в DeFi','Таймер выплаты фандинга','Проверка доступной ликвидности','Сравнение условий бирж']],
- ['wallet','Оттоки с CEX','Движение средств на биржах',['Оттоки с CEX','Переводы с бирж на внешние кошельки','Объём переводов по активам','Выбор биржи и сети','Сравнение суммы вывода и пополнения']]
-]
 const features=[
  ['shield-check','security','Безопасность','Для просмотра сигналов не нужны приватные ключи или доступ к средствам. Вы сами решаете, где и когда совершать сделку.'],
  ['clock','trades','Скорость','Цены на биржах меняются каждую секунду. В одной строке видны обе площадки, цены покупки и продажи и разница между ними.'],
@@ -31,7 +22,7 @@ const data={
  markets:['MOEX | FOREX',['Инструмент','Рынок','Цена'],[['EUR/USD','FOREX','1,0952'],['CNY/RUB','MOEX','12,40'],['USD/JPY','FOREX','153,01']]],
  closed:['Закрытые связки',['Актив','Направление','Спред при закрытии'],[['ETH','Bybit → OKX','0,03 %'],['BTC','OKX → Binance','0,01 %'],['AVAX','Bitget → Bybit','0,02 %']]]
 }
-let tab=0,sub=0,requested='signals',level=+(localStorage.ghPlan||0),signed=localStorage.ghDemo==='yes',page='home',filter='Все'
+let tab=0,requested='signals',level=+(localStorage.ghPlan||0),signed=localStorage.ghDemo==='yes',page='home',filter='Все'
 const social=['brand-x','brand-telegram','brand-instagram'].map((name,i)=>`<button data-act="share${i}" aria-label="Поделиться через ${['X','Telegram','Instagram'][i]}">${icon(name)}</button>`).join('')
 $('.social').innerHTML=social
 document.querySelectorAll('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon))
@@ -53,14 +44,66 @@ function table([,headers,rows]){
 }
 const spread=([,,,buy,sell])=>((sell/buy-1)*100).toFixed(2).replace('.',',')+' %'
 const route=s=>s[1]+' → '+s[2]
-function tools(){
- $('#tabs').innerHTML=tabs.map(([ic,title,desc],i)=>`<button class="${tab===i?'active':''}" aria-pressed="${tab===i}" data-act="tab${i}"><span>${icon(ic)}${title}</span>${desc}</button>`).join('')
- $('#accordion').innerHTML=tabs[tab].slice(3).map(([title,desc,...items],i)=>`<button class="item ${i===sub?'active':''}" data-act="sub${i}" aria-expanded="${i===sub}"><b>${title}</b><p>${desc}</p>${i===sub?'<ul>'+items.map((s,k)=>'<li>'+icon(['building-bank','adjustments-horizontal','currency-dollar','stack-2','topology-star-3','clock'][k])+s+'</li>').join('')+'</ul>':''}</button>`).join('')
- const key=['signals','dex','futures','flows'][tab]
- let example=data[key]||['',['Актив','Маршрут','Спред'],signals.slice([0,3,4][sub],[3,4,5][sub]).map(s=>[s[0],route(s),spread(s)])]
- if(sub&&tab===2)example=['',['Контракт','Биржа','Фандинг'],[['ETH','Hyperliquid','0,004 %'],['BTC','dYdX','0,008 %']]]
- $('#sample').innerHTML=`<div class="head">${logo}<span>${tabs[tab][3+sub][0]}</span><span class="pill">Пример</span></div>${table(example)}<button class="more" data-act="${key}">Открыть в кабинете ${icon('arrow-right')}</button>`
+const scenarios=[
+ ['bolt','CEX–CEX','Спот на двух биржах','Bybit','MEXC',100,102,3,
+ ['Покупка','Покупаем 10 SOL на споте Bybit за 1 000 USDT. Проверяем, открыт ли ввод на MEXC.','Куплено 10 SOL','Ожидание перевода'],
+ ['Перевод','Отправляем 10 SOL по сети Solana на MEXC. Комиссию оплачиваем отдельно. Пока идёт перевод, спред может измениться.','Отправлено 10 SOL','Зачислено 10 SOL'],
+ ['Продажа','Продаём 10 SOL на MEXC за 1 020 USDT. Разница цен составила 2 USDT на монету.','Перевод завершён','Продано 10 SOL']],
+ ['planet','DEX–CEX','Из кошелька на биржу','Jupiter','MEXC',99,101,4,
+ ['Обмен','В DEX-терминале Jupiter меняем 990 USDT на 10 SOL. Проверяем итоговую цену с учётом проскальзывания.','Получено 10 SOL','Ожидание перевода'],
+ ['Перевод','Отправляем 10 SOL из кошелька на адрес пополнения MEXC в сети Solana. Оставляем запас SOL на газ.','Отправлено 10 SOL','Зачислено 10 SOL'],
+ ['Продажа','Продаём 10 SOL на споте MEXC за 1 010 USDT. Вычитаем торговые и сетевые комиссии.','Транзакция подтверждена','Продано 10 SOL']],
+ ['chart-candle','Спот и фьючерс','Фандинг на одной бирже','Bybit','Bybit',100,100,3,
+ ['Открытие','На Bybit покупаем 10 SOL на споте и одновременно открываем шорт на 10 SOL в бессрочном контракте.','Куплено 10 SOL','Шорт · 10 SOL'],
+ ['Фандинг','На споте фандинга нет. При положительной ставке лонги платят шортам. За четыре выплаты по 0,10% от 1 000 USDT получаем 4 USDT.','Без фандинга','Получено 4 USDT'],
+ ['Закрытие','Продаём спот и закрываем шорт по 101 USDT. Прибыль спота и убыток шорта компенсируют друг друга. Остаётся фандинг за вычетом комиссий.','Продажа · +10 USDT','Шорт закрыт · −10 USDT']],
+ ['stack-2','Два фьючерса','Фандинг на разных биржах','MEXC','Bybit',102,100,2,
+ ['Открытие','Открываем шорт на 10 SOL по 102 USDT на MEXC и лонг на 10 SOL по 100 USDT на Bybit. Оба контракта бессрочные.','Шорт · 10 SOL','Лонг · 10 SOL'],
+ ['Фандинг','За один расчёт при номинале 1 000 USDT на каждой площадке шорт получает 0,20%, а лонг платит 0,05%. Разница составляет 1,50 USDT.','Получено 2 USDT','Уплачено 0,50 USDT'],
+ ['Закрытие','Когда цены сходятся на 101 USDT, закрываем обе позиции. Шорт и лонг приносят по 10 USDT. К результату добавляем разницу фандинга.','Шорт закрыт · +10 USDT','Лонг закрыт · +10 USDT']]
+]
+let step=0,playing=false,timer,inView=false
+const money=n=>n.toLocaleString('ru',{maximumFractionDigits:2})+' USDT'
+function candles(seed){
+ let y=47
+ return '<svg class="candles" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">'+Array.from({length:37},(_,i)=>{
+  const last=y
+  y=36+13*Math.sin(i*.31+seed)+8*Math.sin(i*2.3+seed)+6*Math.cos(i*1.31)-i*.32
+  const top=Math.min(last,y),h=Math.abs(y-last)
+  return `<g stroke="${y<last?'#43e2c7':'#fb7389'}"><path d="M${5+i*8} ${top-5}v${h+10}"/><path stroke-width="5" d="M${5+i*8} ${last}V${y}"/></g>`
+ }).join('')+'</svg>'
 }
+function screen(side){
+ const s=scenarios[tab],dex=tab===1&&!side,future=tab===3||(tab===2&&side)
+ const price=step===2&&tab>=2?101:s[5+side]
+ const rate=tab===2?'0,10':side?'0,05':'0,20'
+ return `<div class="terminal">
+ <div class="venue"><b>${s[3+side]}</b><small>${dex?'DEX':future?'Фьючерс':'Спот'}</small></div>
+ ${dex?`<div class="swap">Отдаёте<b>990 USDT</b>↓<br>Получаете<b>10 SOL</b></div>`:`<div class="ticker">SOL/USDT <b>${money(price)}</b></div>${candles(tab*3+side)}`}
+ <div class="ticket">${future?'Фандинг +'+rate+'%':dex?'1 SOL = 99 USDT':'Объём · 10 SOL'}</div>
+ <div class="fill ${s[8+step][2+side].match(/Шорт ·|Уплачено|−10|Продано/)?'sell':''}">${s[8+step][2+side]}</div></div>`
+}
+function schedule(){
+ clearTimeout(timer)
+ if(step<2&&playing&&inView&&!modal.open&&!$('#home').hidden)timer=setTimeout(()=>{step++;playing=step<2;renderDeal()},5800)
+}
+function renderDeal(){
+ const s=scenarios[tab],fee=s[7],gross=10*Math.abs(s[6]-s[5]),funding=[0,0,4,1.5][tab]
+ $('#deal').innerHTML=`<div class="head"><span class="pill">Учебный пример</span><button data-act="playDeal">${playing?'Пауза':step===2?'Повторить':'Запустить показ'}</button></div>
+ <div class="screens">${screen(0)}${screen(1)}</div>
+ <div class="steps">${s.slice(8).map(([title],i)=>`<button data-act="step${i}" aria-pressed="${step===i}">0${i+1} · ${title}</button>`).join('')}</div>
+ <div aria-live="polite"><p>${s[8+step][1]}</p>
+ <div class="totals"><span>Разница цен<b>${money(gross)}</b></span>${funding?`<span>Фандинг<b>+${money(funding)}</b></span>`:''}<span>Комиссии<b>−${money(fee)}</b></span><span>Итог сделки<b>+${money(gross+funding-fee)}</b></span></div></div>
+ <small>Условные цены и комиссии. ${tab>=2?'Ставки могут поменять знак. Возможны расхождение цен и ликвидация.':'Если спред сократится, сделка может принести убыток.'}</small>
+ <button class="more" data-act="signals">Открыть в кабинете ${icon('arrow-right')}</button>`
+ schedule()
+}
+function tools(){
+ $('#tabs').innerHTML=scenarios.map(([ic,title,desc],i)=>`<button class="${tab===i?'active':''}" aria-pressed="${tab===i}" data-act="tab${i}"><span>${icon(ic)}${title}</span>${desc}</button>`).join('')
+ renderDeal()
+}
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule()},{threshold:.15}).observe($('#tools'))
+modal.addEventListener('close',schedule)
 function feature(i){
  $('#featurePic').src='./media/'+features[i][1]+'.png'
  $('#featureList').innerHTML=features.map(([ic,,title,desc],k)=>`<button class="${i===k?'active':''}" aria-pressed="${i===k}" data-act="feat${k}">${icon(ic)}<b>${title}</b>${desc}</button>`).join('')
@@ -115,11 +158,15 @@ function action(a){
  if(mobile.matches){document.body.classList.remove('wide');sidebar()}
  if(a==='close')return modal.close()
  if(a==='home')return show('home')
- if(a.startsWith('tab')||a.startsWith('sub')){
- const scroll=$('#tabs').scrollLeft
- if(a.startsWith('tab')){tab=+a.at(-1);sub=0}else sub=+a.at(-1)
- tools();$('#tabs').scrollLeft=scroll;return
+ if(a.startsWith('tab')){
+  tab=+a.at(-1);step=0;playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+  tools()
+  $('#tabs .active').scrollIntoView({block:'nearest',inline:'nearest'})
+  $('#tools').scrollIntoView({block:'start'})
+  return
  }
+ if(a.startsWith('step')){step=+a.at(-1);playing=false;return renderDeal()}
+ if(a==='playDeal'){if(step===2)step=0;playing=!playing;return renderDeal()}
  if(a.startsWith('feat'))return feature(+a.at(-1))
  if(a.startsWith('method'))return login(+a.at(-1))
  if(a==='enter'){localStorage.ghDemo='yes';signed=true;modal.close();sidebar();return action(requested)}

@@ -218,3 +218,46 @@ button.row:hover{background:#899cff0b}
 .wide .profile{gap:12px}
 .wide .profile img{width:48px}
 @media(max-width:760px){.logo{justify-content:flex-start;padding-left:14px}.wide .logo{min-height:82px}.wide .logo img{width:68px}}
+
+/* Демонстрация арбитража */
+#deal{max-width:1080px;margin:38px auto 0;text-align:left;scroll-margin:80px 0 24px}
+#deal .head button{color:var(--blue);padding:9px}
+.screens,.steps,.totals{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.terminal{display:flex;flex-direction:column;padding:22px;background:linear-gradient(135deg,#17192d,#0b0c16);border:1px solid #ffffff17;border-radius:14px;font-variant-numeric:tabular-nums}
+.venue,.ticker{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.venue{font-size:21px;border-bottom:1px solid var(--edge);padding-bottom:14px}
+.terminal small,#deal>small{font-size:13px;color:#a5a8c1}
+.ticker,.ticket,.swap{margin-top:14px;color:#bfc3de}
+.ticker b,.swap b{color:white;font-size:17px;display:block}
+.candles{width:100%;height:106px;margin:12px 0;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/10% 100%}
+.swap{flex:1;line-height:1.6;background:#08091680;padding:10px 16px;border-radius:10px}
+.ticket{font-size:13px}
+.fill{background:#43e2c715;color:var(--green);border-radius:7px;text-align:center;padding:13px 2px;margin-top:12px;font-weight:550}
+.sell{background:#ff799315;color:#ff91a5}
+.steps{grid-template-columns:repeat(3,1fr)}
+.steps button{padding:14px 0;border-bottom:2px solid #24263b;color:#a1a4b9}
+.steps [aria-pressed=true]{color:white;border-color:var(--blue);background:linear-gradient(transparent,#8194ff18)}
+#deal p{color:#d0d2e4;font-size:16px;line-height:1.6;min-height:3.2em}
+.totals{grid-template-columns:repeat(auto-fit,minmax(136px,1fr));background:#131424;padding:22px;border-radius:12px;color:#afb1ca}
+.totals b{display:block;font-size:19px;color:white;margin-top:8px}
+.totals span:last-child b{color:var(--green)}
+#deal .more{display:block}
+@media(max-width:760px){
+ #tools #tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #tools #tabs button{min-width:0;font-size:12px;padding:10px 2px;gap:6px;border-width:2px}
+ #tools #tabs span{font-size:13px;gap:4px}
+ #deal{margin-top:16px}
+ .screens,.steps{gap:6px;margin:10px 0}
+ .terminal{padding:10px 7px;font-size:11px}
+ .venue,.ticker{align-items:start;flex-direction:column;gap:3px}
+ .venue{font-size:16px;padding-bottom:8px}
+ .ticker b,.swap b{font-size:13px}
+ .terminal small,.ticket,.steps button{font-size:11px}
+ .candles{height:70px}
+ .swap{padding:5px}
+ .fill{display:grid;place-items:center;min-height:46px;padding:6px 1px}
+ #deal p{font-size:14px;min-height:8em}
+ .totals{grid-template-columns:1fr 1fr;padding:14px;font-size:12px}
+ .totals b{font-size:14px}
+}
+#tools{scroll-margin-top:20px}@media(max-width:760px){#tools{scroll-margin-top:78px}}
