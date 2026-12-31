@@ -27,8 +27,6 @@ aside:after{bottom:0;transform:rotate(180deg)}
 #toggle svg:last-child{display:none}
 .wide #toggle{width:34px;transform:translateX(-50%) rotate(180deg)}
 .logo{min-height:82px;position:relative;display:flex;align-items:center;padding-left:11px;gap:12px;overflow:hidden}
-.logo img{width:43px;filter:drop-shadow(0 0 9px #8e74ff85)}
-.logo .brand img{display:block;width:130px;filter:none;margin-top:6px}
 nav{display:flex;flex-direction:column;position:relative;padding:16px 0;overflow:auto;scrollbar-width:none;flex-shrink:0}
 nav:first-of-type{flex-shrink:1}
 nav:last-of-type{margin-top:auto}
@@ -43,8 +41,6 @@ body:not(.wide) aside :is(.brand,button span,small,.social){display:none}
 .social svg{width:14px}
 aside .social{gap:45px}
 .profile{height:81px;justify-content:center;font-size:13px}
-.profile img{width:40px;padding:5px;border-radius:6px;background:#1a2038;box-shadow:0 0 12px #6985ff40}
-.wide .profile img{display:none}
 .profile span{overflow:hidden;text-overflow:ellipsis}
 body:not(.wide) .profile{padding:0}
 #home{position:relative;padding:0 64px 54px;text-align:center;overflow:hidden;background:radial-gradient(ellipse 20% 11% at 101% 36%,#242c5688,transparent),radial-gradient(ellipse 14% 12% at -2% 68%,#242c5655,transparent)}
@@ -104,13 +100,8 @@ footer .stars{bottom:0}
 .links{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:13px}
 .links>button{justify-self:start}
 .links>div{display:flex;justify-content:end;gap:16px}
-#notice{position:fixed;bottom:8px;right:16px;z-index:2;display:grid;justify-items:center}
-#notice button:first-child{position:absolute;top:-12px;right:-10px;color:#9da1b7;z-index:1}
-#notice svg{width:13px}
-#notice img{display:block;width:64px;filter:drop-shadow(0 0 8px #946bff63)}
-#notice b{display:block;font-weight:900;color:#fff;text-shadow:0 0 6px #968aff;font-size:19px;transform:rotate(-6deg)}
-#notice small,.pill{display:inline-flex;align-items:center;gap:6px;background:#0c0d18;color:#b9c3ff;border-radius:18px;border:1px solid var(--edge);font-size:12px;padding:4px 10px}
-#notice small:before,.pill:before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#0c0d18;color:#b9c3ff;border-radius:18px;border:1px solid var(--edge);font-size:12px;padding:4px 10px}
+.pill:before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:#0f1016;color:#f6f7ff;border:1px solid #ffffff0d;border-radius:12px;padding:32px 32px 26px;width:min(460px,94vw);margin:auto auto auto calc((100% + var(--side))/2);transform:translateX(-50%);box-shadow:0 12px 64px #0009;max-width:calc(100% - var(--side) - 24px)}
 dialog[open]{animation:enter .22s both}
@@ -182,7 +173,6 @@ button.row:hover{background:#899cff0b}
  #toggle svg:first-child{display:none}
  #toggle svg:last-child{display:block}
  .logo{min-height:66px;padding-left:17px}
- .logo img{width:39px}
  #home{padding:0 16px 42px}
  #sky{top:67px;height:100svh}
  .lake{object-position:56%}
@@ -206,10 +196,6 @@ button.row:hover{background:#899cff0b}
  .links{flex-direction:column;font-size:12px}
  .links>span{order:2}
  .links>div{flex-direction:column}
- #notice img{width:48px}
- #notice b{font-size:15px}
- #notice small{font-size:10px}
- #notice button:first-child{top:-23px;width:26px;height:26px}
  dialog{padding:28px 20px 20px}
  .plans .box{padding:13px}
  .plans h3,.plans p{margin:8px 0}
@@ -224,3 +210,11 @@ button.row:hover{background:#899cff0b}
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:reduce){.stars i{opacity:.42}}
 @media(max-width:760px){.stars i:nth-child(odd){display:none}}
+
+.logo,.profile{justify-content:center;padding:0}
+.logo img,.profile img{width:53px;height:auto;filter:drop-shadow(1px 3px 3px #0009)}
+.wide .logo{min-height:110px}
+.wide .logo img{width:90px}
+.wide .profile{gap:12px}
+.wide .profile img{width:48px}
+@media(max-width:760px){.logo{justify-content:flex-start;padding-left:14px}.wide .logo{min-height:82px}.wide .logo img{width:68px}}

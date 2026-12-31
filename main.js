@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s)
 const icon=name=>`<svg aria-hidden="true"><use href="./media/icons.svg#${name}"/></svg>`
+const fullLogo='<img src="./media/gaphunter-full.svg" alt="GapHunter">'
 const logo='<img src="./media/gaphunter.svg" alt="GapHunter">'
 const modal=$('dialog')
 const mobile=matchMedia('(max-width:760px)')
@@ -49,7 +50,7 @@ document.querySelectorAll('.stars').forEach(parent=>{
 })
 function sidebar(){
  const links=nav.map(([ic,label,key],i)=>`<button class="${i===5||i===6?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<5||i===7)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
- $('aside').innerHTML=`<button class="logo" data-act="home">${logo}<span class="brand"><img src="./media/wordmark.svg" alt=""></span></button><button aria-label="Меню" id="toggle" data-act="menu" aria-expanded="${document.body.classList.contains('wide')}">${icon('chevron-right')}${icon('menu')}</button><nav>${links.slice(0,7).join('')}</nav><nav>${links.slice(7).join('')}<div class="social">${social}</div></nav><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
+ $('aside').innerHTML=`<button class="logo" data-act="home">${fullLogo}</button><button aria-label="Меню" id="toggle" data-act="menu" aria-expanded="${document.body.classList.contains('wide')}">${icon('chevron-right')}${icon('menu')}</button><nav>${links.slice(0,7).join('')}</nav><nav>${links.slice(7).join('')}<div class="social">${social}</div></nav><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${fullLogo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
 }
 function table([,headers,rows]){
  return '<table><thead><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
@@ -109,7 +110,6 @@ function show(next){
  modal.close()
  $('#home').hidden=page!=='home'
  $('#app').hidden=page==='home'
- $('#notice').hidden=page!=='home'||!!sessionStorage.ghHide
  document.body.classList.toggle('inside',page!=='home')
  if(page!=='home')dashboard()
  sidebar()
@@ -119,7 +119,6 @@ function action(a){
  if(a==='menu'){document.body.classList.toggle('wide');sidebar();return}
  if(mobile.matches){document.body.classList.remove('wide');sidebar()}
  if(a==='close')return modal.close()
- if(a==='hide'){sessionStorage.ghHide=1;$('#notice').hidden=true;return}
  if(a==='home')return show('home')
  if(a.startsWith('tab')||a.startsWith('sub')){
  const scroll=$('#tabs').scrollLeft
@@ -158,7 +157,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('wide'))action('menu')})
 mobile.onchange=()=>{document.body.classList.remove('wide');sidebar()}
 sidebar();tools();feature(0)
-$('#notice').hidden=!!sessionStorage.ghHide
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const reveal=new IntersectionObserver(entries=>{
   for(const entry of entries){
