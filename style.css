@@ -243,9 +243,9 @@ button.row:hover{background:#899cff0b}
 .totals span:last-child b{color:var(--green)}
 #deal .more{display:block}
 @media(max-width:760px){
- #tools #tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
- #tools #tabs button{min-width:0;font-size:12px;padding:10px 2px;gap:6px;border-width:2px}
- #tools #tabs span{font-size:13px;gap:4px}
+ #tools #tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:8px}
+ #tools #tabs button{flex:1 0 158px;font-size:12px;padding:10px 2px;gap:6px;border-width:2px}
+ #tools #tabs span{white-space:nowrap;font-size:13px;gap:4px}
  #deal{margin-top:16px}
  .screens,.steps{gap:6px;margin:10px 0}
  .terminal{padding:10px 7px;font-size:11px}
