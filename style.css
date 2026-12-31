@@ -291,3 +291,14 @@ button.row:hover{background:#899cff0b}
  .totals b{font-size:14px}
 }
 #tools{scroll-margin-top:20px}@media(max-width:760px), (max-width:960px) and (max-height:500px){#tools{scroll-margin-top:calc(var(--bar) + 11px)}}
+
+@media(max-width:760px), (max-width:960px) and (max-height:500px){
+ body:not(.wide) #toggle{left:calc(12px + env(safe-area-inset-left));right:auto}
+ #toggle svg{width:21px;height:21px}
+ aside .logo,.wide aside .logo{margin:auto;min-height:66px;padding:0;justify-content:center}
+ aside .logo img,.wide aside .logo img{width:clamp(126px,40vw,170px);filter:none}
+ .wide aside .logo{margin:0 auto 0 18px}
+ .barLogin{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(13px + env(safe-area-inset-top));height:40px;min-width:0;margin:0;gap:5px;padding:0 clamp(9px,3vw,16px);font-size:13px}
+ .barLogin svg{width:16px;height:16px}
+}
+@media(max-width:359px){.barLogin svg{display:none}}
