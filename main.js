@@ -38,9 +38,14 @@ document.querySelectorAll('.stars').forEach(parent=>{
 function sidebar(){
  const expanded=document.body.classList.contains('wide')
  const drawer=mobile.matches&&expanded
+ $('aside').classList.toggle('drawer',mobile.matches)
  $('main').inert=drawer
  const links=nav.map(([ic,label,key],i)=>`<button class="${i===4||i===5?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<4||i===6)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
- $('aside').innerHTML=`<button class="logo" data-act="home">${mobile.matches?'<img src="./media/wordmark.svg" alt="GapHunter">':fullLogo}</button><button aria-label="${drawer?'Закрыть меню':'Меню'}" id="toggle" data-act="menu" aria-expanded="${expanded}">${icon('chevron-right')}${icon(drawer?'x':'menu')}</button>${mobile.matches&&!drawer?`<button class="launch barLogin" data-act="signals">${icon('rocket')}${signed?'Кабинет':'Войти'}</button>`:''}<div class="menuList"><nav>${links.slice(0,6).join('')}</nav><nav>${links.slice(6).join('')}<div class="social">${social}</div></nav></div><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
+ const brand=`<button class="logo" data-act="home">${mobile.matches?'<img src="./media/wordmark.svg" alt="GapHunter">':fullLogo}</button>`
+ $('#mobileBar').innerHTML=mobile.matches?`<button id="openMenu" aria-label="Меню" data-act="menu" aria-expanded="${expanded}">${icon('menu')}</button>${brand}<button class="launch barLogin" data-act="signals">${icon('rocket')}${signed?'Кабинет':'Войти'}</button>`:''
+ $('#mobileBar').inert=drawer
+ $('aside').inert=mobile.matches&&!drawer
+ $('aside').innerHTML=`${brand}<button aria-label="${mobile.matches?'Закрыть меню':'Меню'}" id="toggle" data-act="menu" aria-expanded="${expanded}">${icon('chevron-right')}${icon('x')}</button><div class="menuList"><nav>${links.slice(0,6).join('')}</nav><nav>${links.slice(6).join('')}<div class="social">${social}</div></nav></div><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
 }
 function table([,headers,rows]){
  return '<table><thead><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
@@ -158,7 +163,19 @@ function show(next){
  window.scrollTo(0,0)
 }
 function action(a){
- if(a==='menu'){document.body.classList.toggle('wide');sidebar();$('#toggle').focus({preventScroll:true});return}
+ if(a==='menu'){
+  const open=document.body.classList.toggle('wide')
+  if(!mobile.matches) sidebar()
+  else{
+   $('main').inert=$('#mobileBar').inert=open
+   $('aside').inert=!open
+   $('#openMenu').setAttribute('aria-expanded',open)
+   $('#toggle').setAttribute('aria-expanded',open)
+   if(open) $('.menuList').scrollTop=0
+  }
+  $(mobile.matches&&!open?'#openMenu':'#toggle').focus({preventScroll:true})
+  return
+ }
  if(mobile.matches&&document.body.classList.contains('wide'))action('menu')
  if(a==='close')return modal.close()
  if(a==='home')return show('home')
