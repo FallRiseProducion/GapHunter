@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="424 337 430 430">
+<title>GapHunter</title>
+<defs>
+ <linearGradient id="orbit" gradientUnits="userSpaceOnUse" x1="507" y1="591" x2="718" y2="428">
+  <stop stop-color="#6313cb"/><stop offset=".34" stop-color="#ab39f4"/><stop offset=".72" stop-color="#ec96ff"/><stop offset="1" stop-color="#ffe2ff"/>
+ </linearGradient>
+ <linearGradient id="suit" gradientUnits="userSpaceOnUse" x1="530" y1="680" x2="764" y2="610">
+  <stop stop-color="#7621d7"/><stop offset=".31" stop-color="#b343f5"/><stop offset=".53" stop-color="#e083ff"/><stop offset="1" stop-color="#b14bec"/>
+ </linearGradient>
+ <linearGradient id="helmet" gradientUnits="userSpaceOnUse" x1="602" y1="590" x2="691" y2="434">
+  <stop stop-color="#ab42e7"/><stop offset=".46" stop-color="#d471ff"/><stop offset="1" stop-color="#ffdcff"/>
+ </linearGradient>
+</defs>
+<circle cx="647.5" cy="552" r="172" fill="#17161a"/>
+<g fill="none" stroke="#fff" stroke-width="9.5">
+ <path d="M450 568A198 198 0 0 1 756 387M818 453A198 198 0 0 1 474 648"/>
+ <circle cx="450" cy="584.5" r="17.5"/><circle cx="809" cy="438.5" r="17.5"/>
+</g>
+<g fill="none" stroke="url(#orbit)" stroke-width="9.5">
+ <path d="M537 665A158.4 158.4 0 0 1 509 475M569 415A158.4 158.4 0 0 1 759 664.5"/>
+ <circle cx="518" cy="460.5" r="17.5"/>
+</g>
+<path fill="url(#suit)" d="M533 662L540 605Q544 570 584 556L589 559Q548 573 545 605L541 639Q553 615 570 606Q622 627 644 715Q581 714 533 665Z
+ M574 602L584 594Q639 611 665 705L668 704Q656 654 625 619Q689 633 714 603Q726 629 731 681L738 677Q733 626 717 594Q742 608 748 681Q707 713 653 715Q632 626 574 602Z
+ M738 608Q758 625 762 655L759 669L751 677Q748 631 738 608Z"/>
+<path fill="#f3b4ff" d="M574 602L584 594Q605 600 625 623L615 634Q595 609 574 602Z"/>
+<g fill="url(#helmet)">
+ <path d="M575 542C559 433 643 402 705 453Q653 455 595 497Q592 463 618 440C585 457 571 502 581 540Q587 553 608 559Q647 591 708 580L712 598C697 621 621 618 594 591Q590 587 597 580L595 562Q581 554 575 542Z"/>
+ <path fill-rule="evenodd" d="M585 509Q592 495 609 503C646 461 739 437 724 479Q740 512 726 547C764 589 599 591 604 538Q596 542 589 537C617 546 611 491 585 509Z
+ M615 512C619 576 732 584 722 548Q739 512 719 479C734 445 635 479 615 512Z"/>
+ <path fill-rule="evenodd" d="M620 510C635 484 708 454 721 484Q732 514 721 548C715 574 607 565 620 510Z
+ M625 511C611 562 710 569 718 547Q731 505 711 475C694 465 640 490 625 511Z"/>
+ <path d="M685 482Q699 473 707 479Q727 508 711 550Q718 502 685 482Z"/>
+</g>
+</svg>

@@ -28,8 +28,7 @@ aside:after{bottom:0;transform:rotate(180deg)}
 .wide #toggle{width:34px;transform:translateX(-50%) rotate(180deg)}
 .logo{min-height:82px;position:relative;display:flex;align-items:center;padding-left:11px;gap:12px;overflow:hidden}
 .logo img{width:43px;filter:drop-shadow(0 0 9px #8e74ff85)}
-.brand{font-size:23px;font-weight:650;letter-spacing:-1.3px;color:#c46aff;white-space:nowrap}
-.brand span{color:white}
+.logo .brand img{display:block;width:130px;filter:none;margin-top:6px}
 nav{display:flex;flex-direction:column;position:relative;padding:16px 0;overflow:auto;scrollbar-width:none;flex-shrink:0}
 nav:first-of-type{flex-shrink:1}
 nav:last-of-type{margin-top:auto}
@@ -98,7 +97,9 @@ h2{font-size:clamp(34px,3.55vw,60px);margin-top:90px}
 #featureList .active b,#featureList .active svg{color:white}
 footer{margin-top:256px;padding:54px 40px 32px;color:#9697a9}
 footer:before{content:'';position:absolute;inset:-130% -5% -50%;background:radial-gradient(ellipse,#7584f221,transparent 66%);pointer-events:none}
-footer .brand{font-size:42px}
+footer .brand{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+footer .brand img:first-child{width:128px}
+footer .brand img:last-child{width:168px}
 footer .stars{bottom:0}
 .links{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:13px}
 .links>button{justify-self:start}
