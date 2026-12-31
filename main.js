@@ -96,14 +96,11 @@ function schedule(){
  if(step<2&&playing&&inView&&!modal.open&&!$('#home').hidden)timer=setTimeout(()=>{step++;playing=step<2;renderDeal()},5800)
 }
 function renderDeal(){
- const s=scenarios[tab],fee=s[7],gross=10*Math.abs(s[6]-s[5]),funding=[0,0,4,1.5][tab]
+ const s=scenarios[tab]
  $('#deal').innerHTML=`<div class="head"><span class="pill">Учебный пример</span><button data-act="playDeal">${playing?'Пауза':step===2?'Повторить':'Запустить показ'}</button></div>
  <div class="screens">${screen(0)}${screen(1)}</div>
  <div class="steps">${s.slice(8).map(([title],i)=>`<button data-act="step${i}" aria-pressed="${step===i}">0${i+1} · ${title}</button>`).join('')}</div>
- <div aria-live="polite"><p>${s[8+step][1]}</p>
- <div class="totals"><span>Разница цен<b>${money(gross)}</b></span>${funding?`<span>Фандинг<b>+${money(funding)}</b></span>`:''}<span>Комиссии<b>−${money(fee)}</b></span><span>Итог сделки<b>+${money(gross+funding-fee)}</b></span></div></div>
- <small>Условные цены и комиссии. ${tab>=2?'Ставки могут поменять знак. Возможны расхождение цен и ликвидация.':'Если спред сократится, сделка может принести убыток.'}</small>
- <button class="more" data-act="signals">Открыть в кабинете ${icon('arrow-right')}</button>`
+ <p aria-live="polite">${s[8+step][1]}</p>`
  schedule()
 }
 function tools(){
