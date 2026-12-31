@@ -4,38 +4,20 @@ const fullLogo='<img src="./media/gaphunter-full.svg" alt="GapHunter">'
 const logo='<img src="./media/gaphunter.svg" alt="GapHunter">'
 const modal=$('dialog')
 const mobile=matchMedia('(max-width:760px)')
-const tabs=[
- ['bolt','Арбитраж','Разница цен между биржами',
- ['CEX–CEX','Сравнение цен на централизованных биржах','Цены покупки и продажи','Фильтры по биржам и спреду','Расчёт комиссий за торговлю и вывод','Статус ввода и вывода средств','Сравнение сетей для перевода','Настройка частоты обновления'],
- ['CEX–DEX','Связки между биржами и пулами ликвидности','Сравнение котировок','Проверка токена по адресу контракта','Выбор сети и направления перевода','Ликвидность и проскальзывание'],
- ['DEX–DEX','Обмен между децентрализованными биржами','Доступные пулы ликвидности','Сравнение сетей','Комиссии мостов и стоимость газа']],
- ['zoom-money','Трекер','Резкие изменения цен токенов',
- ['Трекер CEX','Изменения цен на биржах','Рост и падение цены','Объём торгов за сутки','Доступные торговые пары'],
- ['Трекер DEX','Движения цен в пулах','Поиск токенов по сети','Ликвидность пула','Изменения объёма торгов']],
- ['rocket','DEX-терминал','Инструменты DeFi в одном месте',['DEX-терминал','Сравнение маршрутов обмена','Выбор сети','Влияние сделки на цену','Расчёт стоимости обмена','Сравнение децентрализованных площадок']],
- ['chart-candle','Фьючерсы','Волатильность и ставки фандинга',['Фьючерсы CEX','Бессрочные контракты на биржах','Сравнение спота и фьючерсов','Ставка финансирования','Комиссии за сделку'],['Фьючерсы DEX','Бессрочные контракты в DeFi','Таймер выплаты фандинга','Проверка доступной ликвидности','Сравнение условий бирж']],
- ['wallet','Оттоки с CEX','Движение средств на биржах',['Оттоки с CEX','Переводы с бирж на внешние кошельки','Объём переводов по активам','Выбор биржи и сети','Сравнение суммы вывода и пополнения']]
+const directions=[
+ ['building-bank','CEX–CEX','Между двумя централизованными биржами',0],
+ ['planet','CEX–DEX','Между биржей и пулом ликвидности',3],
+ ['stack-2','DEX–DEX','Между двумя децентрализованными биржами',4]
 ]
-const features=[
- ['shield-check','security','Безопасность','Для просмотра сигналов не нужны приватные ключи или доступ к средствам. Вы сами решаете, где и когда совершать сделку.'],
- ['clock','trades','Скорость','Цены на биржах меняются каждую секунду. В одной строке видны обе площадки, цены покупки и продажи и разница между ними.'],
- ['users','referral','Реферальная программа','Делитесь приглашением с другими трейдерами. На схеме показан пример того, как могут распределяться вознаграждения между участниками программы.'],
- ['gauge','fees','Комиссии','Комиссии за вывод, перевод и торговлю уменьшают спред. На графике показан пример изменения комиссии при росте объёма торгов.']
-]
-const nav=[['bolt','Арбитраж','signals'],['lock','Закрытые связки','closed'],['zoom-money','Трекер','track'],['wallet','Оттоки с CEX','flows'],['chart-candle','Фьючерсы','futures'],['rocket','DEX-терминал','dex'],['planet','MOEX | FOREX','markets'],['adjustments-horizontal','Настройки','settings'],['diamond','Подписка','pricing'],['folder','Документация','docs'],['headphones','Поддержка','support']]
+const nav=[['bolt','Арбитраж','signals'],['lock','Закрытые связки','closed'],['adjustments-horizontal','Настройки','settings'],['diamond','Подписка','pricing'],['folder','Документация','docs'],['headphones','Поддержка','support']]
 const plans=['Бесплатный','Plus','Pro']
 const signals=[
  ['BTC','Binance','Bybit',94580,94780,0],['ETH','OKX','Bitget',3231,3245,0],['SOL','Bybit','OKX',148.2,149.33,1],['LINK','Binance','Uniswap',14.52,14.68,1],['ARB','Uniswap','SushiSwap',0.382,0.388,2],['AVAX','OKX','Bybit',23.31,23.76,2]
 ]
 const data={
- track:['Трекер',['Актив','Биржа','За 24 ч'],[['BTC','Binance','+2,43 %'],['ETH','OKX','−1,54 %'],['SOL','Bybit','+3,91 %']]],
- flows:['Оттоки с CEX',['Биржа','Актив','Выведено за сутки'],[['Binance','BTC','320 BTC'],['OKX','ETH','824 ETH'],['Bybit','SOL','16 900 SOL']]],
- dex:['DEX-терминал',['Биржа','Сеть','Ликвидность ETH/USDC'],[['Uniswap','Ethereum','24,2 млн $'],['SushiSwap','Arbitrum','1,5 млн $'],['PancakeSwap','Base','820 тыс. $']]],
- futures:['Фьючерсы',['Контракт','Биржа','Фандинг'],[['BTCUSDT','Bybit','0,011 %'],['ETHUSDT','OKX','0,008 %'],['SOLUSDT','Binance','−0,014 %']]],
- markets:['MOEX | FOREX',['Инструмент','Рынок','Цена'],[['EUR/USD','FOREX','1,0952'],['CNY/RUB','MOEX','12,40'],['USD/JPY','FOREX','153,01']]],
  closed:['Закрытые связки',['Актив','Направление','Спред при закрытии'],[['ETH','Bybit → OKX','0,03 %'],['BTC','OKX → Binance','0,01 %'],['AVAX','Bitget → Bybit','0,02 %']]]
 }
-let tab=0,sub=0,requested='signals',level=+(localStorage.ghPlan||0),signed=localStorage.ghDemo==='yes',page='home',filter='Все'
+let tab=0,requested='signals',level=+(localStorage.ghPlan||0),signed=localStorage.ghDemo==='yes',page='home',filter='Все'
 const social=['brand-x','brand-telegram','brand-instagram'].map((name,i)=>`<button data-act="share${i}" aria-label="Поделиться через ${['X','Telegram','Instagram'][i]}">${icon(name)}</button>`).join('')
 $('.social').innerHTML=social
 document.querySelectorAll('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon))
@@ -49,8 +31,8 @@ document.querySelectorAll('.stars').forEach(parent=>{
  }
 })
 function sidebar(){
- const links=nav.map(([ic,label,key],i)=>`<button class="${i===5||i===6?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<5||i===7)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
- $('aside').innerHTML=`<button class="logo" data-act="home">${fullLogo}</button><button aria-label="Меню" id="toggle" data-act="menu" aria-expanded="${document.body.classList.contains('wide')}">${icon('chevron-right')}${icon('menu')}</button><nav>${links.slice(0,7).join('')}</nav><nav>${links.slice(7).join('')}<div class="social">${social}</div></nav><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
+ const links=nav.map(([ic,label,key],i)=>`<button class="${i===0?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<3)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
+ $('aside').innerHTML=`<button class="logo" data-act="home">${fullLogo}</button><button aria-label="Меню" id="toggle" data-act="menu" aria-expanded="${document.body.classList.contains('wide')}">${icon('chevron-right')}${icon('menu')}</button><nav>${links.slice(0,2).join('')}</nav><nav>${links.slice(2).join('')}<div class="social">${social}</div></nav><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
 }
 function table([,headers,rows]){
  return '<table><thead><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
@@ -58,17 +40,12 @@ function table([,headers,rows]){
 const spread=([,,,buy,sell])=>((sell/buy-1)*100).toFixed(2).replace('.',',')+' %'
 const route=s=>s[1]+' → '+s[2]
 function tools(){
- $('#tabs').innerHTML=tabs.map(([ic,title,desc],i)=>`<button class="${tab===i?'active':''}" aria-pressed="${tab===i}" data-act="tab${i}"><span>${icon(ic)}${title}</span>${desc}</button>`).join('')
- $('#accordion').innerHTML=tabs[tab].slice(3).map(([title,desc,...items],i)=>`<button class="item ${i===sub?'active':''}" data-act="sub${i}" aria-expanded="${i===sub}"><b>${title}</b><p>${desc}</p>${i===sub?'<ul>'+items.map((s,k)=>'<li>'+icon(['building-bank','adjustments-horizontal','currency-dollar','stack-2','topology-star-3','clock'][k])+s+'</li>').join('')+'</ul>':''}</button>`).join('')
- const key=['signals','track','dex','futures','flows'][tab]
- let example=data[key]||['',['Актив','Маршрут','Спред'],signals.slice([0,3,4][sub],[3,4,5][sub]).map(s=>[s[0],route(s),spread(s)])]
- if(sub&&tab===1)example=['',['Актив','Биржа','За 24 ч'],[['ETH','Uniswap','+2,1 %'],['LINK','SushiSwap','−1,6 %']]]
- if(sub&&tab===3)example=['',['Контракт','Биржа','Фандинг'],[['ETH','Hyperliquid','0,004 %'],['BTC','dYdX','0,008 %']]]
- $('#sample').innerHTML=`<div class="head">${logo}<span>${tabs[tab][3+sub][0]}</span><span class="pill">Пример</span></div>${table(example)}<button class="more" data-act="${key}">Открыть в кабинете ${icon('arrow-right')}</button>`
-}
-function feature(i){
- $('#featurePic').src='./media/'+features[i][1]+'.png'
- $('#featureList').innerHTML=features.map(([ic,,title,desc],k)=>`<button class="${i===k?'active':''}" aria-pressed="${i===k}" data-act="feat${k}">${icon(ic)}<b>${title}</b>${desc}</button>`).join('')
+ $('#tabs').innerHTML=directions.map(([ic,label,desc],i)=>`<button data-act="tab${i}" aria-pressed="${tab===i}">${icon(ic)}<b>${label}</b><span>${desc}</span></button>`).join('')
+ const signal=signals[directions[tab][3]]
+ const [asset,buy,sell,low,high]=signal
+ $('#sample').innerHTML=`<div class="head"><b>${asset}/USDT</b><span class="pill">Пример сигнала</span></div>
+ <div class="prices"><div>Покупка · ${buy}<strong>${low.toLocaleString('ru')} USDT</strong></div>${icon('arrow-right')}<div>Продажа · ${sell}<strong>${high.toLocaleString('ru')} USDT</strong></div><div>Спред до комиссий<strong>${spread(signal)}</strong></div></div>
+ <button class="more" data-act="route">Смотреть сигналы ${directions[tab][1]} ${icon('arrow-right')}</button>`
 }
 function pop(title,body,step='GapHunter',wide=false){
  modal.className=wide?'big':''
@@ -120,12 +97,8 @@ function action(a){
  if(mobile.matches){document.body.classList.remove('wide');sidebar()}
  if(a==='close')return modal.close()
  if(a==='home')return show('home')
- if(a.startsWith('tab')||a.startsWith('sub')){
- const scroll=$('#tabs').scrollLeft
- if(a.startsWith('tab')){tab=+a.at(-1);sub=0}else sub=+a.at(-1)
- tools();$('#tabs').scrollLeft=scroll;return
- }
- if(a.startsWith('feat'))return feature(+a.at(-1))
+ if(a.startsWith('tab')){tab=+a.at(-1);tools();$('#tabs [aria-pressed=true]').focus({preventScroll:true});return}
+ if(a==='route'){filter=directions[tab][1];a='signals'}
  if(a.startsWith('method'))return login(+a.at(-1))
  if(a==='enter'){localStorage.ghDemo='yes';signed=true;modal.close();sidebar();return action(requested)}
  if(a==='exit'){signed=false;level=0;filter='Все';['ghDemo','ghPlan','ghMin'].forEach(k=>localStorage.removeItem(k));return show('home')}
@@ -156,32 +129,4 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('wide'))action('menu')})
 mobile.onchange=()=>{document.body.classList.remove('wide');sidebar()}
-sidebar();tools();feature(0)
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const reveal=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-   if(!entry.isIntersecting)continue
-   reveal.unobserve(entry.target)
-   entry.target.animate([{opacity:0,translate:'0 38px'},{opacity:1,translate:'0 0'}],{duration:860,easing:'cubic-bezier(.22,1,.36,1)'})
-  }
- },{threshold:0.06})
- document.querySelectorAll('#tools,#features,footer').forEach(el=>reveal.observe(el))
- const type=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-   if(!isIntersecting)continue
-   type.unobserve(target)
-   const lines=target.innerHTML.split('<br>')
-   let count=0
-   const timer=setInterval(()=>{
-    let left=++count
-    target.innerHTML=lines.map(line=>{
-     const shown=line.slice(0,Math.max(left,0))
-     left-=line.length
-     return shown+'<span style="visibility:hidden">'+line.slice(shown.length)+'</span>'
-    }).join('<br>')
-    if(left>=0){clearInterval(timer);target.innerHTML=lines.join('<br>')}
-   },28)
-  }
- },{threshold:.12})
- document.querySelectorAll('#home h2').forEach(el=>type.observe(el))
-}
+sidebar();tools()
