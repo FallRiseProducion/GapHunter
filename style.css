@@ -283,4 +283,5 @@ button.row:hover{background:#899cff0b}
  .barLogin svg{width:16px;height:16px}
 }
 @media(max-width:359px){.barLogin svg{display:none}}
-button:disabled{cursor:default;pointer-events:none;opacity:1;-webkit-text-fill-color:currentColor}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:not(#shade):active{opacity:.76}

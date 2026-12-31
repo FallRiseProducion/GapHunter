@@ -25,7 +25,7 @@ const data={
  closed:['Закрытые связки',['Актив','Направление','Спред при закрытии'],[['ETH','Bybit → OKX','0,03 %'],['BTC','OKX → Binance','0,01 %'],['AVAX','Bitget → Bybit','0,02 %']]]
 }
 let tab=0,requested='signals',level=+(localStorage.ghPlan||0),signed=localStorage.ghDemo==='yes',page='home',filter='Все'
-const social=['brand-youtube','brand-telegram','brand-instagram'].map((name,i)=>`<button disabled data-act="share${i}" aria-label="${['YouTube','Telegram','Instagram'][i]}">${icon(name)}</button>`).join('')
+const social=['brand-youtube','brand-telegram','brand-instagram'].map((name,i)=>`<button data-act="share${i}" aria-label="${['YouTube','Telegram','Instagram'][i]}">${icon(name)}</button>`).join('')
 $('.social').innerHTML=social
 document.querySelectorAll('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon))
 document.querySelectorAll('.stars').forEach(parent=>{
@@ -43,12 +43,12 @@ function sidebar(){
  themeColor.content=drawer?'#10111b':defaultTheme
  $('aside').classList.toggle('drawer',mobile.matches)
  $('main').inert=drawer
- const links=nav.map(([ic,label,key],i)=>`<button disabled class="${i===4||i===5?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<4||i===6)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
- const brand=`<button disabled class="logo" data-act="home">${mobile.matches?'<img src="./media/wordmark.svg" alt="GapHunter">':fullLogo}</button>`
- $('#mobileBar').innerHTML=mobile.matches?`<button disabled id="openMenu" aria-label="Меню" data-act="menu" aria-expanded="${expanded}">${icon('menu')}</button>${brand}<button disabled class="launch barLogin" data-act="signals">${icon('rocket')}${signed?'Кабинет':'Войти'}</button>`:''
+ const links=nav.map(([ic,label,key],i)=>`<button class="${i===4||i===5?'hot ':''}${page===key?'active':''}" data-act="${key}" aria-label="${label}" title="${label}">${icon(ic)}<span>${label}</span>${!signed&&(i<4||i===6)?'<small>Вход '+icon('lock')+'</small>':''}</button>`)
+ const brand=`<button class="logo" data-act="home">${mobile.matches?'<img src="./media/wordmark.svg" alt="GapHunter">':fullLogo}</button>`
+ $('#mobileBar').innerHTML=mobile.matches?`<button id="openMenu" aria-label="Меню" data-act="menu" aria-expanded="${expanded}">${icon('menu')}</button>${brand}<button class="launch barLogin" data-act="signals">${icon('rocket')}${signed?'Кабинет':'Войти'}</button>`:''
  $('#mobileBar').inert=drawer
  $('aside').inert=mobile.matches&&!drawer
- $('aside').innerHTML=`${brand}<button disabled aria-label="${mobile.matches?'Закрыть меню':'Меню'}" id="toggle" data-act="menu" aria-expanded="${expanded}">${icon('chevron-right')}${icon('x')}</button><div class="menuList"><nav>${links.slice(0,6).join('')}</nav><nav>${links.slice(6).join('')}<div class="social">${social}</div></nav></div><button disabled class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
+ $('aside').innerHTML=`${brand}<button aria-label="${mobile.matches?'Закрыть меню':'Меню'}" id="toggle" data-act="menu" aria-expanded="${expanded}">${icon('chevron-right')}${icon('x')}</button><div class="menuList"><nav>${links.slice(0,6).join('')}</nav><nav>${links.slice(6).join('')}<div class="social">${social}</div></nav></div><button class="profile" data-act="${signed?'settings':'signals'}" title="${signed?'Профиль':'Войти'}" aria-label="${signed?'Профиль':'Войти'}">${logo}<span>${signed?'Профиль · '+plans[level]:'Вход / Регистрация'}</span></button>`
 }
 function table([,headers,rows]){
  return '<table><thead><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
@@ -100,21 +100,21 @@ function schedule(){
 }
 function renderDeal(){
  const s=scenarios[tab]
- $('#deal').innerHTML=`<div class="head"><span class="pill">Учебный пример</span><button disabled data-act="playDeal">${playing?'Пауза':step===2?'Повторить':'Запустить показ'}</button></div>
+ $('#deal').innerHTML=`<div class="head"><span class="pill">Учебный пример</span><button data-act="playDeal">${playing?'Пауза':step===2?'Повторить':'Запустить показ'}</button></div>
  <div class="screens">${screen(0)}${screen(1)}</div>
- <div class="steps">${s.slice(8).map(([title],i)=>`<button disabled data-act="step${i}" aria-pressed="${step===i}">0${i+1} · ${title}</button>`).join('')}</div>
+ <div class="steps">${s.slice(8).map(([title],i)=>`<button data-act="step${i}" aria-pressed="${step===i}">0${i+1} · ${title}</button>`).join('')}</div>
  <p aria-live="polite">${s[8+step][1]}</p>`
  schedule()
 }
 function tools(){
- $('#tabs').innerHTML=scenarios.map(([ic,title,desc],i)=>`<button disabled class="${tab===i?'active':''}" aria-pressed="${tab===i}" data-act="tab${i}"><span>${icon(ic)}${title}</span>${desc}</button>`).join('')
+ $('#tabs').innerHTML=scenarios.map(([ic,title,desc],i)=>`<button class="${tab===i?'active':''}" aria-pressed="${tab===i}" data-act="tab${i}"><span>${icon(ic)}${title}</span>${desc}</button>`).join('')
  renderDeal()
 }
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule()},{threshold:.15}).observe($('#tools'))
 modal.addEventListener('close',schedule)
 function feature(i){
  $('#featurePic').src='./media/'+features[i][1]+'.png'
- $('#featureList').innerHTML=features.map(([ic,,title,desc],k)=>`<button disabled class="${i===k?'active':''}" aria-pressed="${i===k}" data-act="feat${k}">${icon(ic)}<b>${title}</b>${desc}</button>`).join('')
+ $('#featureList').innerHTML=features.map(([ic,,title,desc],k)=>`<button class="${i===k?'active':''}" aria-pressed="${i===k}" data-act="feat${k}">${icon(ic)}<b>${title}</b>${desc}</button>`).join('')
 }
 function pop(title,body,step='GapHunter',wide=false){
  modal.className=wide?'big':''
@@ -221,7 +221,16 @@ function action(a){
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest('[data-act]')
- if(button && !button.disabled)action(button.dataset.act)
+ if(button){
+  const key=button.dataset.act
+  // Only local controls are interactive while navigation destinations are disconnected.
+  if(/^(menu|playDeal|(?:tab|step|feat)\d+)$/.test(key))action(key)
+  const target=button.isConnected?button:document.querySelector('[data-act="'+key+'"]')
+  if(target && target.id!=='shade' && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const scale=target.offsetWidth>150?'0.97':'0.89'
+   target.animate([{scale,opacity:.72},{scale:'1',opacity:1}],{duration:210,easing:'ease-out'})
+  }
+ }
  if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
 })
 document.addEventListener('pointerdown',()=>document.body.classList.remove('keyboard'),true)
