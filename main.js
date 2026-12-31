@@ -160,9 +160,15 @@ function action(a){
  if(a==='home')return show('home')
  if(a.startsWith('tab')){
   tab=+a.at(-1);step=0;playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
-  tools()
-  $('#tabs .active').scrollIntoView({block:'nearest',inline:'nearest'})
-  $('#tools').scrollIntoView({block:'start'})
+  const strip=$('#tabs')
+  Array.from(strip.children).forEach((button,i)=>{
+   button.classList.toggle('active',i===tab)
+   button.setAttribute('aria-pressed',String(i===tab))
+  })
+  const active=strip.children[tab].getBoundingClientRect()
+  const bounds=strip.getBoundingClientRect()
+  strip.scrollLeft+=Math.min(0,active.left-bounds.left)+Math.max(0,active.right-bounds.right)
+  renderDeal()
   return
  }
  if(a.startsWith('step')){step=+a.at(-1);playing=false;return renderDeal()}
