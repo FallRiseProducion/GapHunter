@@ -11,18 +11,24 @@
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<div id="sky"><img class="orbit" src="./media/orbit.png" alt=""><div class="stars"></div></div>
+<div id="sky"><img class="space" src="./media/space.png" alt=""><img class="beam" src="./media/light.png" alt=""><div class="stars"></div></div>
 <button id="shade" aria-label="Закрыть меню" data-act="menu"></button>
 <aside></aside>
 <main>
 <section id="home">
 <header>
-<img class="name" src="./media/wordmark.svg" alt="GapHunter">
-<h1>Арбитраж активов<br>на <em>CEX и DEX</em></h1>
-<p>Сравнивайте цены на биржах и находите связки для покупки и продажи криптовалюты.</p>
-<button class="launch" data-act="signals"><i data-icon="rocket"></i><span>Открыть сигналы</span></button>
+<h1>Откройте силу DeFi. <br><em>Все инструменты</em> для<br> умного арбитража</h1>
+<button class="launch" data-act="signals"><i data-icon="rocket"></i><span>Запустить</span></button>
 </header>
-<section id="tools" aria-label="Направления арбитража"><div id="tabs"></div><div id="sample" aria-live="polite"></div></section>
+<div id="stats">
+<div><strong>24/7</strong><span><i data-icon="clock"></i>Мониторинг рынка</span></div>
+<div><strong>3</strong><span><i data-icon="stack-2"></i>Направления арбитража</span></div>
+<div><strong>0 ₽</strong><span><i data-icon="chart-line"></i>Бесплатные сигналы</span></div>
+</div>
+<h2>Торгуйте с умом.<br>Выберите свой инструмент</h2>
+<section id="tools"><div id="tabs"></div><div class="toolBody"><div id="accordion"></div><div id="sample"></div></div></section>
+<h2>Ключевые возможности<br>от трейдеров для трейдеров</h2>
+<section id="features"><img id="featurePic" loading="lazy" src="./media/security.png" alt=""><div id="featureList"></div></section>
 <footer><div class="stars"></div><button data-act="home" class="brand"><img src="./media/gaphunter.svg" alt=""><img src="./media/wordmark.svg" alt="GapHunter"></button>
 <div class="social"></div>
 <div class="links"><button data-act="docs">Документация</button><span>© GapHunter. Все права защищены.</span><div><button data-act="terms">Условия использования</button><button data-act="privacy">Конфиденциальность</button></div></div></footer>
